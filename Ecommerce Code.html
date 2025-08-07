@@ -1,556 +1,540 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2575.5">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Millenwears - Sunglasses E-Commerce</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Acme&display=swap');
+
+    /* Reset */
+    * {
+      box-sizing: border-box;
+    }
+    body, html {
+      margin: 0; padding: 0; height: 100%;
+      font-family: 'Acme', 'Segoe UI', sans-serif;
+      background: linear-gradient(90deg, #003366 0%, #3399ff 100%);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Blur background when modal open */
+    body.modal-open main,
+    body.modal-open header,
+    body.modal-open footer.mobile-nav {
+      filter: blur(6px);
+      pointer-events: none;
+      user-select: none;
+      transition: filter 0.3s ease;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #002244;
+      padding: 15px 25px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      font-weight: 900;
+      font-size: 1.8rem;
+      cursor: default;
+      user-select: none;
+    }
+    nav.desktop-nav, footer.mobile-nav {
+      display: flex;
+      gap: 20px;
+    }
+    nav.desktop-nav a,
+    footer.mobile-nav a {
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      transition: background 0.3s ease;
+    }
+    nav.desktop-nav a:hover,
+    footer.mobile-nav a:hover {
+      background: #0055cc;
+    }
+    .actions {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+    .actions button {
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 1.3rem;
+      cursor: pointer;
+      padding: 5px 10px;
+      border-radius: 5px;
+      transition: background 0.3s ease;
+    }
+    .actions button:hover {
+      background: #0055cc;
+    }
+
+    main {
+      flex-grow: 1;
+      padding: 30px 40px 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+      transition: filter 0.3s ease;
+    }
+
+    /* Hero with AI-generated style graphic */
+    .hero {
+      position: relative;
+      margin-bottom: 40px;
+      height: 300px;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.7);
+    }
+    .hero .overlay-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: #ffdd00;
+      font-size: 3rem;
+      font-weight: 900;
+      text-shadow:
+         3px 3px 5px rgba(0,0,0,0.8),
+         -2px -2px 8px rgba(255,255,0,0.9);
+      user-select: none;
+    }
+
+    /* Products grid */
+    #products {
+      margin-top: 40px;
+    }
+    #products h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap: 25px;
+      justify-items: center;
+    }
+    .product {
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+      cursor: default;
+      user-select: none;
+      width: 220px;
+    }
+    .product:hover {
+      transform: scale(1.05);
+    }
+    .product img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .product h3 {
+      margin: 15px 0 8px;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    .price {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .price .old {
+      text-decoration: line-through;
+      opacity: 0.7;
+      margin-right: 10px;
+      color: #ffcc00;
+      font-weight: 500;
+    }
+    .shop-btn {
+      background: #0066ff;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .shop-btn:hover {
+      background: #004bb5;
+    }
+
+    /* About Section */
+    #about {
+      margin-top: 60px;
+      font-size: 1.4rem;
+      text-align: center;
+      font-weight: 600;
+      opacity: 0.7;
+    }
+
+    /* Footer mobile nav */
+    footer.mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: #002244;
+      padding: 12px 0;
+      justify-content: space-around;
+      box-shadow: 0 -3px 6px rgba(0,0,0,0.5);
+      z-index: 150;
+    }
+    footer.mobile-nav a {
+      font-size: 1.1rem;
+    }
+
+    /* Buy Now Modal */
+    #buyModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      transition: opacity 0.3s ease;
+    }
+    #buyModal.active {
+      display: flex;
+    }
+    #buyModal .modal-content {
+      background: white;
+      padding: 30px 35px 40px;
+      border-radius: 15px;
+      max-width: 460px;
+      width: 95%;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      color: #003366;
+      text-align: center;
+      position: relative;
+      font-weight: 600;
+      user-select: text;
+    }
+    #buyModal h2 {
+      margin-top: 0;
+      margin-bottom: 25px;
+      font-weight: 900;
+      color: #003366;
+      font-size: 1.9rem;
+    }
+    #buyModal form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    #buyModal form input[type="text"],
+    #buyModal form input[type="tel"],
+    #buyModal form input[type="file"] {
+      padding: 12px 15px;
+      border-radius: 8px;
+      border: 2px solid #3399ff;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #003366;
+      outline-offset: 2px;
+    }
+    #buyModal form input[type="file"] {
+      cursor: pointer;
+      padding: 8px 10px;
+    }
+    #buyModal label.upload-label {
+      color: #003366;
+      font-weight: 700;
+      margin-bottom: 6px;
+      text-align: left;
+      display: block;
+      font-size: 1rem;
+    }
+    #buyModal .instruction-text {
+      margin-bottom: 8px;
+      font-weight: 700;
+      color: #0055cc;
+      font-size: 1.05rem;
+    }
+    #buyModal img.qr-code {
+      margin: 10px auto 15px;
+      max-width: 200px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px #3399ff;
+    }
+    #buyModal button.confirm-btn {
+      background: #0066ff;
+      border: none;
+      color: white;
+      padding: 14px 30px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: background 0.3s ease;
+    }
+    #buyModal button.confirm-btn:hover {
+      background: #004bb5;
+    }
+    #buyModal .close-btn {
+      position: absolute;
+      top: 12px; right: 16px;
+      background: transparent;
+      border: none;
+      font-size: 2rem;
+      color: #003366;
+      cursor: pointer;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    /* Popup thank you message */
+    #orderPopup {
+      display: none;
+      position: fixed;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0073e6;
+      padding: 20px 28px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      box-shadow: 0 0 15px #3399ff;
+      z-index: 1100;
+      animation: popupFade 0.4s ease forwards;
+      color: white;
+      user-select: none;
+      white-space: nowrap;
+    }
+    @keyframes popupFade {
+      from {opacity: 0; transform: translate(-50%, 30px);}
+      to {opacity: 1; transform: translate(-50%, 0);}
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav.desktop-nav {
+        display: none;
+      }
+      footer.mobile-nav {
+        display: flex;
+      }
+      main {
+        padding-bottom: 120px;
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+      #buyModal .modal-content {
+        padding: 25px 20px 30px;
+      }
+      #buyModal h2 {
+        font-size: 1.6rem;
+      }
+    }
   </style>
 </head>
 <body>
-<p class="p1">&lt;!DOCTYPE html&gt;</p>
-<p class="p1">&lt;html lang="en"&gt;</p>
-<p class="p1">&lt;head&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;The Millenwears - Sunglasses E-Commerce&lt;/title&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>@import url('https://fonts.googleapis.com/css2?family=Acme&amp;display=swap');</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Reset */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>* {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-sizing: border-box;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>body, html {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 0; padding: 0; height: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: 'Acme', 'Segoe UI', sans-serif;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(90deg, #003366 0%, #3399ff 100%);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: white;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>min-height: 100vh;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>overflow-x: hidden;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Blur background when modal open */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>body.modal-open main,</p>
-<p class="p1"><span class="Apple-converted-space">    </span>body.modal-open header,</p>
-<p class="p1"><span class="Apple-converted-space">    </span>body.modal-open footer.mobile-nav {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>filter: blur(6px);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>pointer-events: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>user-select: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: filter 0.3s ease;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>header {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #002244;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 15px 25px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>position: sticky;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>top: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>z-index: 100;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.logo {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 900;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.8rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cursor: default;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>user-select: none;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>nav.desktop-nav, footer.mobile-nav {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 20px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>nav.desktop-nav a,</p>
-<p class="p1"><span class="Apple-converted-space">    </span>footer.mobile-nav a {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: white;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: bold;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-decoration: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 8px 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 5px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: background 0.3s ease;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>nav.desktop-nav a:hover,</p>
-<p class="p1"><span class="Apple-converted-space">    </span>footer.mobile-nav a:hover {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #0055cc;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.actions {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 15px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.actions button {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: transparent;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: white;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.3rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 5px 10px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 5px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: background 0.3s ease;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.actions button:hover {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #0055cc;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>main {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-grow: 1;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 30px 40px 80px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>max-width: 1200px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 0 auto;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: filter 0.3s ease;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Hero with AI-generated style graphic */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.hero {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>position: relative;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 40px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 300px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 15px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>overflow: hidden;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 0 20px rgba(0,0,0,0.3);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.hero img {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>object-fit: cover;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>filter: brightness(0.7);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.hero .overlay-text {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>position: absolute;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>top: 50%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>left: 50%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transform: translate(-50%, -50%);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #ffdd00;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 3rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 900;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-shadow:</p>
-<p class="p1"><span class="Apple-converted-space">         </span>3px 3px 5px rgba(0,0,0,0.8),</p>
-<p class="p1"><span class="Apple-converted-space">         </span>-2px -2px 8px rgba(255,255,0,0.9);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>user-select: none;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Products grid */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>#products {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 40px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>#products h2 {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 2rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 20px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.product-grid {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: grid;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>grid-template-columns: repeat(auto-fit,minmax(220px,1fr));</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 25px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.product {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(0, 0, 0, 0.25);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 20px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 4px 12px rgba(0,0,0,0.3);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: transform 0.3s ease;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cursor: default;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>user-select: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 220px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.product:hover {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transform: scale(1.05);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.product img {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 140px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>object-fit: cover;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.product h3 {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 15px 0 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.2rem;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.price {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.15rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.price .old {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-decoration: line-through;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>opacity: 0.7;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-right: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #ffcc00;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 500;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.shop-btn {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #0066ff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: white;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 12px 25px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: background 0.3s ease;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-decoration: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: inline-block;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.shop-btn:hover {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #004bb5;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* About Section */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>#about {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 60px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.4rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>opacity: 0.7;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Footer mobile nav */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>footer.mobile-nav {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>position: fixed;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>bottom: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #002244;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 12px 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-around;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 -3px 6px rgba(0,0,0,0.5);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>z-index: 150;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>footer.mobile-nav a {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.1rem;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Buy Now Modal */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>#buyModal {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>position: fixed;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>inset: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(0,0,0,0.6);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>z-index: 1000;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: opacity 0.3s ease;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>#buyModal.active {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>#buyModal .modal-content {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: white;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 30px 35px 40px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 15px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>max-width: 460px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 95%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 8px 25px rgba(0,0,0,0.3);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #003366;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>position: relative;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>user-select: text;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>#buyModal h2 {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 25px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 900;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #003366;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.9rem;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>#buyModal form {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 14px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 20px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>#buyModal form input[type="text"],</p>
-<p class="p1"><span class="Apple-converted-space">    </span>#buyModal form input[type="tel"],</p>
-<p class="p1"><span class="Apple-converted-space">    </span>#buyModal form input[type="file"] {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 12px 15px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 2px solid #3399ff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #003366;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>outline-offset: 2px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>#buyModal form input[type="file"] {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 8px 10px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>#buyModal label.upload-label {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #003366;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 6px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-align: left;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: block;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1rem;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>#buyModal .instruction-text {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #0055cc;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.05rem;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>#buyModal img.qr-code {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 10px auto 15px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>max-width: 200px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 0 15px #3399ff;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>#buyModal button.confirm-btn {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #0066ff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: white;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 14px 30px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.1rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 15px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: background 0.3s ease;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>#buyModal button.confirm-btn:hover {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #004bb5;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>#buyModal .close-btn {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>position: absolute;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>top: 12px; right: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: transparent;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 2rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #003366;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 900;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>line-height: 1;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Popup thank you message */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>#orderPopup {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>position: fixed;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>bottom: 40px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>left: 50%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transform: translateX(-50%);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #0073e6;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 20px 28px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.1rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 0 15px #3399ff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>z-index: 1100;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>animation: popupFade 0.4s ease forwards;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: white;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>user-select: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>white-space: nowrap;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>@keyframes popupFade {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>from {opacity: 0; transform: translate(-50%, 30px);}</p>
-<p class="p1"><span class="Apple-converted-space">      </span>to {opacity: 1; transform: translate(-50%, 0);}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Responsive */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>@media (max-width: 768px) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>nav.desktop-nav {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>display: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">      </span>footer.mobile-nav {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">      </span>main {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>padding-bottom: 120px;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>padding-left: 20px;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>padding-right: 20px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">      </span>.hero h1 {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>font-size: 2.2rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">      </span>.hero p {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>font-size: 1rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">      </span>#buyModal .modal-content {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>padding: 25px 20px 30px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">      </span>#buyModal h2 {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>font-size: 1.6rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
-<p class="p1">&lt;/head&gt;</p>
-<p class="p1">&lt;body&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;header&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="logo" tabindex="0"&gt;🕶️ The Millenwears&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;nav class="desktop-nav" role="navigation" aria-label="Main navigation"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="#home-section" data-tab="home" class="nav-link active"&gt;Home&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="#products" data-tab="products" class="nav-link"&gt;Products&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="#about" data-tab="about" class="nav-link"&gt;About Us&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/nav&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="actions" aria-label="Search and cart"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;button aria-label="Search" id="searchBtn"&gt;🔍&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;button aria-label="Cart" id="cartBtn"&gt;🛒&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/header&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;main&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="hero" id="home-section" tabindex="0" aria-label="Fashionable Sunglasses AI Generated Graphic"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Fashionable sunglasses AI styled" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="overlay-text"&gt;Step Into Style&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="products" tabindex="-1"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2&gt;Featured Sunglasses&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="product-grid" role="list"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;article class="product" role="listitem" tabindex="0"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;img src="https://images.unsplash.com/photo-1504198453319-5ce911bafcde?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="Rayban Classic Sunglasses" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3&gt;Rayban Classic&lt;/h3&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="price"&gt;&lt;span class="old"&gt;NPR 1100&lt;/span&gt; NPR 999&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="shop-btn" data-product="Rayban Classic" data-price="999"&gt;Shop Now&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/article&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;article class="product" role="listitem" tabindex="0"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="Vintage Vibe Sunglasses" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3&gt;Vintage Vibe&lt;/h3&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="price"&gt;&lt;span class="old"&gt;NPR 1444&lt;/span&gt; NPR 1299&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="shop-btn" data-product="Vintage Vibe" data-price="1299"&gt;Shop Now&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/article&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="about" tabindex="-1" style="margin-top: 60px; text-align:center;"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2&gt;About Us&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;p style="font-weight: 600; opacity: 0.7;"&gt;(Under Development)&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/main&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;footer class="mobile-nav" role="navigation" aria-label="Mobile navigation"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;a href="#home-section" data-tab="home" class="nav-link active"&gt;Home&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;a href="#products" data-tab="products" class="nav-link"&gt;Products&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;a href="#about" data-tab="about" class="nav-link"&gt;About Us&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/footer&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Buy Now Modal --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="buyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc" tabindex="-1"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="modal-content"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="close-btn" aria-label="Close modal"&gt;&amp;times;&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2 id="modalTitle"&gt;Complete Your Purchase&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;p id="modalDesc" style="margin-bottom: 25px; color: #004080; font-weight: 700;"&gt;&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;form id="orderForm" novalidate&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;input type="text" name="fullname" placeholder="Full Name" required autocomplete="name" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;input type="text" name="address" placeholder="Address" required autocomplete="street-address" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;input type="tel" name="contact" placeholder="Contact Number" required pattern="[0-9+ ]{7,15}" autocomplete="tel" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;input type="text" name="landmark" placeholder="Nearest Landmark" required /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/form&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="instruction-text"&gt;Click the confirm button after payment is made&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;img src="https://api.qrserver.com/v1/create-qr-code/?data=FonePay-Khalti-eSewa&amp;size=200x200" alt="UPI Payment QR Code" class="qr-code" /&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;label for="paymentScreenshot" class="upload-label"&gt;Upload Your Payment Screenshot Here&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;input type="file" id="paymentScreenshot" name="paymentScreenshot" accept="image/*" /&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="confirm-btn" aria-label="Confirm your order"&gt;Confirm Order&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Popup --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="orderPopup" role="alert" aria-live="assertive"&gt;&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>// Navigation smooth scroll &amp; active state</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const navLinks = document.querySelectorAll('.nav-link');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>navLinks.forEach(link =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>link.addEventListener('click', e =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>e.preventDefault();</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const targetSelector = link.getAttribute('href');</p>
-<p class="p1"><span class="Apple-converted-space">        </span>if(targetSelector &amp;&amp; targetSelector.startsWith('#')) {</p>
-<p class="p1"><span class="Apple-converted-space">          </span>document.querySelector(targetSelector).scrollIntoView({behavior: 'smooth'});</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>navLinks.forEach(l =&gt; l.classList.remove('active'));</p>
-<p class="p1"><span class="Apple-converted-space">        </span>navLinks.forEach(l =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">          </span>if(l.getAttribute('data-tab') === link.getAttribute('data-tab')) {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>l.classList.add('active');</p>
-<p class="p1"><span class="Apple-converted-space">          </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>});</p>
-<p class="p1"><span class="Apple-converted-space">      </span>});</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// Modal references</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const buyModal = document.getElementById('buyModal');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const modalDesc = document.getElementById('modalDesc');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const orderPopup = document.getElementById('orderPopup');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const closeModalBtn = buyModal.querySelector('.close-btn');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const confirmBtn = buyModal.querySelector('.confirm-btn');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const orderForm = document.getElementById('orderForm');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const paymentScreenshotInput = document.getElementById('paymentScreenshot');</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// Shop Now button handler</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.querySelectorAll('.shop-btn').forEach(button =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>button.addEventListener('click', () =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const productName = button.getAttribute('data-product');</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const productPrice = button.getAttribute('data-price');</p>
-<p class="p1"><span class="Apple-converted-space">        </span>modalDesc.textContent = `${productName} - NPR ${productPrice}`;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>orderForm.reset();</p>
-<p class="p1"><span class="Apple-converted-space">        </span>paymentScreenshotInput.value = '';</p>
-<p class="p1"><span class="Apple-converted-space">        </span>orderPopup.style.display = 'none';</p>
-<p class="p1"><span class="Apple-converted-space">        </span>buyModal.classList.add('active');</p>
-<p class="p1"><span class="Apple-converted-space">        </span>document.body.classList.add('modal-open');</p>
-<p class="p1"><span class="Apple-converted-space">        </span>buyModal.focus();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>});</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// Close modal</p>
-<p class="p1"><span class="Apple-converted-space">    </span>closeModalBtn.addEventListener('click', () =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>buyModal.classList.remove('active');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.body.classList.remove('modal-open');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>orderPopup.style.display = 'none';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// Confirm order button</p>
-<p class="p1"><span class="Apple-converted-space">    </span>confirmBtn.addEventListener('click', () =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (!orderForm.reportValidity()) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>return; // If form is invalid, do not proceed</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const file = paymentScreenshotInput.files[0];</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if(file &amp;&amp; file.size &gt; 5 * 1024 * 1024) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>alert("Payment screenshot must be less than 5MB.");</p>
-<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">      </span>buyModal.classList.remove('active');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.body.classList.remove('modal-open');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>showPopup("Thank you for your order, please respond to our call to confirm your order");</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// Show animated popup</p>
-<p class="p1"><span class="Apple-converted-space">    </span>function showPopup(message) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>orderPopup.textContent = message;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>orderPopup.style.display = 'block';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>orderPopup.style.opacity = '1';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>setTimeout(() =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>orderPopup.style.transition = 'opacity 1s ease';</p>
-<p class="p1"><span class="Apple-converted-space">        </span>orderPopup.style.opacity = '0';</p>
-<p class="p1"><span class="Apple-converted-space">        </span>setTimeout(() =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">          </span>orderPopup.style.display = 'none';</p>
-<p class="p1"><span class="Apple-converted-space">          </span>orderPopup.style.transition = '';</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}, 1000);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}, 5000);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// Search &amp; Cart button placeholders (basic alert)</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('searchBtn').addEventListener('click', () =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>alert('Search functionality coming soon!');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('cartBtn').addEventListener('click', () =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>alert('Cart functionality coming soon!');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;/body&gt;</p>
-<p class="p1">&lt;/html&gt;</p>
+
+  <header>
+    <div class="logo" tabindex="0">🕶️ The Millenwears</div>
+    <nav class="desktop-nav" role="navigation" aria-label="Main navigation">
+      <a href="#home-section" data-tab="home" class="nav-link active">Home</a>
+      <a href="#products" data-tab="products" class="nav-link">Products</a>
+      <a href="#about" data-tab="about" class="nav-link">About Us</a>
+    </nav>
+    <div class="actions" aria-label="Search and cart">
+      <button aria-label="Search" id="searchBtn">🔍</button>
+      <button aria-label="Cart" id="cartBtn">🛒</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home-section" tabindex="0" aria-label="Fashionable Sunglasses AI Generated Graphic">
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="Fashionable sunglasses AI styled" />
+      <div class="overlay-text">Step Into Style</div>
+    </section>
+
+    <section id="products" tabindex="-1">
+      <h2>Featured Sunglasses</h2>
+      <div class="product-grid" role="list">
+        <article class="product" role="listitem" tabindex="0">
+          <img src="https://images.unsplash.com/photo-1504198453319-5ce911bafcde?auto=format&fit=crop&w=400&q=80" alt="Rayban Classic Sunglasses" />
+          <h3>Rayban Classic</h3>
+          <p class="price"><span class="old">NPR 1100</span> NPR 999</p>
+          <button class="shop-btn" data-product="Rayban Classic" data-price="999">Shop Now</button>
+        </article>
+
+        <article class="product" role="listitem" tabindex="0">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=400&q=80" alt="Vintage Vibe Sunglasses" />
+          <h3>Vintage Vibe</h3>
+          <p class="price"><span class="old">NPR 1444</span> NPR 1299</p>
+          <button class="shop-btn" data-product="Vintage Vibe" data-price="1299">Shop Now</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" tabindex="-1" style="margin-top: 60px; text-align:center;">
+      <h2>About Us</h2>
+      <p style="font-weight: 600; opacity: 0.7;">(Under Development)</p>
+    </section>
+  </main>
+
+  <footer class="mobile-nav" role="navigation" aria-label="Mobile navigation">
+    <a href="#home-section" data-tab="home" class="nav-link active">Home</a>
+    <a href="#products" data-tab="products" class="nav-link">Products</a>
+    <a href="#about" data-tab="about" class="nav-link">About Us</a>
+  </footer>
+
+  <!-- Buy Now Modal -->
+  <div id="buyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc" tabindex="-1">
+    <div class="modal-content">
+      <button class="close-btn" aria-label="Close modal">&times;</button>
+      <h2 id="modalTitle">Complete Your Purchase</h2>
+      <p id="modalDesc" style="margin-bottom: 25px; color: #004080; font-weight: 700;"></p>
+      <form id="orderForm" novalidate>
+        <input type="text" name="fullname" placeholder="Full Name" required autocomplete="name" />
+        <input type="text" name="address" placeholder="Address" required autocomplete="street-address" />
+        <input type="tel" name="contact" placeholder="Contact Number" required pattern="[0-9+ ]{7,15}" autocomplete="tel" />
+        <input type="text" name="landmark" placeholder="Nearest Landmark" required />
+      </form>
+
+      <p class="instruction-text">Click the confirm button after payment is made</p>
+      <img src="https://api.qrserver.com/v1/create-qr-code/?data=FonePay-Khalti-eSewa&size=200x200" alt="UPI Payment QR Code" class="qr-code" />
+
+      <label for="paymentScreenshot" class="upload-label">Upload Your Payment Screenshot Here</label>
+      <input type="file" id="paymentScreenshot" name="paymentScreenshot" accept="image/*" />
+
+      <button class="confirm-btn" aria-label="Confirm your order">Confirm Order</button>
+    </div>
+  </div>
+
+  <!-- Popup -->
+  <div id="orderPopup" role="alert" aria-live="assertive"></div>
+
+  <script>
+    // Navigation smooth scroll & active state
+    const navLinks = document.querySelectorAll('.nav-link');
+    navLinks.forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const targetSelector = link.getAttribute('href');
+        if(targetSelector && targetSelector.startsWith('#')) {
+          document.querySelector(targetSelector).scrollIntoView({behavior: 'smooth'});
+        }
+        navLinks.forEach(l => l.classList.remove('active'));
+        navLinks.forEach(l => {
+          if(l.getAttribute('data-tab') === link.getAttribute('data-tab')) {
+            l.classList.add('active');
+          }
+        });
+      });
+    });
+
+    // Modal references
+    const buyModal = document.getElementById('buyModal');
+    const modalDesc = document.getElementById('modalDesc');
+    const orderPopup = document.getElementById('orderPopup');
+    const closeModalBtn = buyModal.querySelector('.close-btn');
+    const confirmBtn = buyModal.querySelector('.confirm-btn');
+    const orderForm = document.getElementById('orderForm');
+    const paymentScreenshotInput = document.getElementById('paymentScreenshot');
+
+    // Shop Now button handler
+    document.querySelectorAll('.shop-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        const productName = button.getAttribute('data-product');
+        const productPrice = button.getAttribute('data-price');
+        modalDesc.textContent = `${productName} - NPR ${productPrice}`;
+        orderForm.reset();
+        paymentScreenshotInput.value = '';
+        orderPopup.style.display = 'none';
+        buyModal.classList.add('active');
+        document.body.classList.add('modal-open');
+        buyModal.focus();
+      });
+    });
+
+    // Close modal
+    closeModalBtn.addEventListener('click', () => {
+      buyModal.classList.remove('active');
+      document.body.classList.remove('modal-open');
+      orderPopup.style.display = 'none';
+    });
+
+    // Confirm order button
+    confirmBtn.addEventListener('click', () => {
+      if (!orderForm.reportValidity()) {
+        return; // If form is invalid, do not proceed
+      }
+      const file = paymentScreenshotInput.files[0];
+      if(file && file.size > 5 * 1024 * 1024) {
+        alert("Payment screenshot must be less than 5MB.");
+        return;
+      }
+      buyModal.classList.remove('active');
+      document.body.classList.remove('modal-open');
+      showPopup("Thank you for your order, please respond to our call to confirm your order");
+    });
+
+    // Show animated popup
+    function showPopup(message) {
+      orderPopup.textContent = message;
+      orderPopup.style.display = 'block';
+      orderPopup.style.opacity = '1';
+      setTimeout(() => {
+        orderPopup.style.transition = 'opacity 1s ease';
+        orderPopup.style.opacity = '0';
+        setTimeout(() => {
+          orderPopup.style.display = 'none';
+          orderPopup.style.transition = '';
+        }, 1000);
+      }, 5000);
+    }
+
+    // Search & Cart button placeholders (basic alert)
+    document.getElementById('searchBtn').addEventListener('click', () => {
+      alert('Search functionality coming soon!');
+    });
+    document.getElementById('cartBtn').addEventListener('click', () => {
+      alert('Cart functionality coming soon!');
+    });
+  </script>
+
 </body>
 </html>
